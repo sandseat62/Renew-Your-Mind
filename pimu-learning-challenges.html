@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Renewal Challenge - Grace Community Church</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .scripture {
+            font-style: italic;
+            opacity: 0.9;
+            font-size: 0.95em;
+        }
+
+        .intro {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+        }
+
+        .intro p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .audience-selector {
+            padding: 20px 30px;
+            background: white;
+        }
+
+        .audience-selector h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .audience-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .audience-btn {
+            padding: 12px 24px;
+            border: 2px solid #3498db;
+            background: white;
+            color: #3498db;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .audience-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .audience-btn.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .challenges-container {
+            padding: 30px;
+        }
+
+        .challenge-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .challenge-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .challenge-title {
+            font-size: 1.3em;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .challenge-type {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .type-gaming { background: #e74c3c; color: white; }
+        .type-social { background: #3498db; color: white; }
+        .type-doom { background: #95a5a6; color: white; }
+        .type-porn { background: #8e44ad; color: white; }
+        .type-general { background: #27ae60; color: white; }
+
+        .challenge-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .challenge-section {
+            margin-top: 20px;
+        }
+
+        .section-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .brain-fact {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .scripture-verse {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+
+        .action-steps {
+            list-style: none;
+        }
+
+        .action-steps li {
+            padding: 10px;
+            margin: 8px 0;
+            background: #e3f2fd;
+            border-radius: 8px;
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .action-steps li:before {
+            content: "✓";
+            position: absolute;
+            left: 12px;
+            color: #2196f3;
+            font-weight: bold;
+        }
+
+        .reflection-questions {
+            background: #f3e5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .reflection-questions h4 {
+            color: #8e44ad;
+            margin-bottom: 10px;
+        }
+
+        .reflection-questions ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .reflection-questions li {
+            padding: 8px 0;
+            color: #555;
+        }
+
+        .reflection-questions li:before {
+            content: "?";
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background: #8e44ad;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .toggle-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn:hover {
+            background: #2980b9;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .filter-info {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #1976d2;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5em;
+            }
+            
+            .challenge-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .audience-buttons {
+                flex-direction: column;
+            }
+            
+            .audience-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Mind Renewal Challenge</h1>
+            <p class="scripture">"Do not conform to the pattern of this world, but be transformed by the renewing of your mind." - Romans 12:2</p>
+        </div>
+
+        <div class="intro">
+            <p><strong>Welcome to the Mind Renewal Challenge!</strong> These learning experiences are designed to help our Grace Community Church family understand how interactive media affects our brains and how we can find freedom through Christ.</p>
+            <p>Each challenge combines clinical neuroscience with biblical truth, equipping you to recognize problematic patterns and develop strategies for lasting change. Whether you're a parent, youth, or church leader, these challenges will help you understand the brain science behind addiction and the spiritual path to freedom.</p>
+        </div>
+
+        <div class="audience-selector">
+            <h3>Select Your Role:</h3>
+            <div class="audience-buttons">
+                <button class="audience-btn active" data-audience="all">All Challenges</button>
+                <button class="audience-btn" data-audience="parents">Parents</button>
+                <button class="audience-btn" data-audience="youth">Youth (12-18)</button>
+                <button class="audience-btn" data-audience="leaders">Church Leaders</button>
+            </div>
+        </div>
+
+        <div class="challenges-container">
+            <div class="filter-info" id="filterInfo">Showing all challenges</div>
+
+            <!-- Challenge 1: Gaming Addiction -->
+            <div class="challenge-card" data-audiences="all,parents,youth,leaders">
+                <div class="challenge-header">
+                    <div class="challenge-title">Level Up Your Life: Understanding Gaming Addiction</div>
+                    <span class="challenge-type type-gaming">Gaming</span>
+                </div>
+                <div class="challenge-description">
+                    Gaming can be a fun hobby, but excessive play rewires the brain's reward system, making real-life achievements feel less satisfying. Learn how dopamine loops work and how to reclaim balance.
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">🧪 The Brain Science</div>
+                    <div class="section-content">
+                        <div class="brain-fact">
+                            <strong>Dopamine Tolerance:</strong> Each gaming session releases dopamine (the "reward chemical"). Over time, your brain requires more gaming to achieve the same feeling of satisfaction. This is called tolerance—the same mechanism seen in substance addiction.
+                        </div>
+                        <div class="brain-fact">
+                            <strong>Prefrontal Cortex Impact:</strong> The prefrontal cortex (responsible for decision-making and impulse control) doesn't fully mature until age 25. This makes teens especially vulnerable to developing gaming addiction patterns.
+                        </div>
+                        <p><strong>The Result:</strong> When forced to stop gaming, withdrawal symptoms appear: irritability, anger, restlessness, and inability to focus on other activities.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">📖 Biblical Foundation</div>
+                    <div class="section-content">
+                        <div class="scripture-verse">
+                            "All things are lawful for me, but not all things are helpful. All things are lawful for me, but I will not be dominated by anything." - 1 Corinthians 6:12
+                        </div>
+                        <p>God designed us for mastery, not to be mastered. When gaming controls your schedule, relationships, and emotions, it has become an idol—something that takes God's rightful place in your life.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">✅ Practical Action Steps</div>
+                    <div class="section-content">
+                        <ul class="action-steps">
+                            <li><strong>Track Your Hours:</strong> For one week, honestly record every minute of gaming. Most people underestimate by 30-50%.</li>
+                            <li><strong>Establish Media-Free Zones:</strong> No devices in bedrooms, bathrooms, or at the dinner table.</li>
+                            <li><strong>Set Time Boundaries:</strong> Use phone timers or apps to limit gaming sessions to pre-determined times.</li>
+                            <li><strong>Replace, Don't Just Remove:</strong> Schedule alternative activities immediately after gaming time (sports, board games, nature walks).</li>
+                            <li><strong>Grayscale Challenge:</strong> Switch your device to grayscale mode—this reduces the visual dopamine triggers that make games addictive.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reflection-questions">
+                    <h4>For Group Discussion:</h4>
+                    <ul>
+                        <li>How do I feel when I'm asked to stop playing? Does my reaction reveal something about control?</li>
+                        <li>What real-life accomplishments have felt less satisfying since I increased my gaming?</li>
+                        <li>If I had 2 extra hours per day, what would I do with them? What is gaming replacing in my life?</li>
+                        <li>For parents: How can I model healthy media boundaries for my children?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Challenge 2: Social Media Approval Seeking -->
+            <div class="challenge-card" data-audiences="all,youth,leaders">
+                <div class="challenge-header">
+                    <div class="challenge-title">The Approval Trap: Social Media & Self-Worth</div>
+                    <span class="challenge-type type-social">Social Media</span>
+                </div>
+                <div class="challenge-description">
+                    Every like, comment, and follower triggers a mini dopamine hit. But when our self-worth depends on digital validation, we're building our identity on shifting sand.
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">🧪 The Brain Science</div>
+                    <div class="section-content">
+                        <div class="brain-fact">
+                            <strong>Variable Reward Schedule:</strong> Social media uses the same psychological principle as slot machines. You never know when you'll get a notification or how many likes a post will receive. This unpredictability keeps you checking compulsively.
+                        </div>
+                        <div class="brain-fact">
+                            <strong>Comparison Cortex:</strong> When scrolling through others' curated highlights, your brain activates social comparison circuits. This often leads to feelings of inadequacy, triggering more scrolling to cope—a vicious cycle.
+                        </div>
+                        <p><strong>The Result:</strong> Studies show heavy social media users have higher rates of anxiety, depression, and lower self-esteem, especially among adolescents.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">📖 Biblical Foundation</div>
+                    <div class="section-content">
+                        <div class="scripture-verse">
+                            "Am I now seeking the approval of man, or of God? Or am I trying to please man? If I were still trying to please man, I would not be a servant of Christ." - Galatians 1:10
+                        </div>
+                        <div class="scripture-verse">
+                            "For we are his workmanship, created in Christ Jesus for good works, which God prepared beforehand, that we should walk in them." - Ephesians 2:10
+                        </div>
+                        <p>Your identity is not found in follower counts or likes. You are God's workmanship, created with infinite value. When you seek approval from people instead of God, you'll never feel satisfied.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">✅ Practical Action Steps</div>
+                    <div class="section-content">
+                        <ul class="action-steps">
+                            <li><strong>Turn Off All Notifications:</strong> Remove the variable reward trigger by silencing all social media alerts.</li>
+                            <li><strong>Schedule Social Media Time:</strong> Instead of checking constantly, limit yourself to 2-3 specific times per day (e.g., lunch and evening).</li>
+                            <li><strong>Unfollow Comparison Triggers:</strong> If certain accounts make you feel inadequate, unfollow them. Curate your feed for encouragement, not envy.</li>
+                            <li><strong>Practice Sabbath Scrolling:</strong> Take one day per week completely off social media to reset your brain.</li>
+                            <li><strong>Identity Cards:</strong> Write 3-5 Bible verses about your identity in Christ on cards and read them before checking social media.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reflection-questions">
+                    <h4>For Group Discussion:</h4>
+                    <ul>
+                        <li>How often do I check my phone for notifications? What am I really looking for?</li>
+                        <li>Do I post to share or to receive validation? What's my honest motivation?</li>
+                        <li>When I see someone else's success online, what is my immediate emotional reaction?</li>
+                        <li>How would my life change if I believed my worth came solely from being God's child?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Challenge 3: Doom Scrolling -->
+            <div class="challenge-card" data-audiences="all,parents,leaders">
+                <div class="challenge-header">
+                    <div class="challenge-title">Breaking the Scroll: Information Overload</div>
+                    <span class="challenge-type type-doom">Doom Scrolling</span>
+                </div>
+                <div class="challenge-description">
+                    Endless scrolling through news feeds, videos, and content can consume hours of our day. This "information bingeing" numbs boredom but leaves us mentally exhausted and spiritually empty.
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">🧪 The Brain Science</div>
+                    <div class="section-content">
+                        <div class="brain-fact">
+                            <strong>The Curiosity Loop:</strong> Each swipe presents something new, triggering your brain's curiosity response. You keep scrolling, thinking the next video or post will finally satisfy you—but it never does.
+                        </div>
+                        <div class="brain-fact">
+                            <strong>Emotional Regulation Deficit:</strong> Many people scroll to avoid negative emotions (boredom, anxiety, sadness). This creates a habit where instead of processing emotions healthily, you medicate them with media.
+                        </div>
+                        <p><strong>The Result:</strong> You lose hours to mindless scrolling, feel more anxious about world events, and have reduced capacity for deep thought, prayer, or meaningful conversation.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">📖 Biblical Foundation</div>
+                    <div class="section-content">
+                        <div class="scripture-verse">
+                            "Be still, and know that I am God." - Psalm 46:10
+                        </div>
+                        <div class="scripture-verse">
+                            "But seek first the kingdom of God and his righteousness, and all these things will be added to you." - Matthew 6:33
+                        </div>
+                        <p>God invites us into stillness—a practice nearly impossible when we fill every quiet moment with scrolling. The "Godspace" of silence and solitude is where we hear His voice most clearly.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">✅ Practical Action Steps</div>
+                    <div class="section-content">
+                        <ul class="action-steps">
+                            <li><strong>Delete Tempting Apps:</strong> Remove short-form video apps (TikTok, Instagram Reels, YouTube Shorts) from your phone's home screen or delete entirely.</li>
+                            <li><strong>Set App Time Limits:</strong> Use iOS Screen Time or Android Digital Wellbeing to automatically stop apps after 30 minutes daily.</li>
+                            <li><strong>Replace Scrolling Time:</strong> When you feel the urge to scroll, pray for 2 minutes, read a Psalm, or text an encouraging message to a friend.</li>
+                            <li><strong>Physical Barriers:</strong> Keep your phone in another room during meals, family time, and the first hour after waking.</li>
+                            <li><strong>Practice Boredom:</strong> Intentionally sit in silence for 5 minutes daily without reaching for your phone. Learn to be comfortable with stillness.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reflection-questions">
+                    <h4>For Group Discussion:</h4>
+                    <ul>
+                        <li>When was the last time I experienced true silence without any media input?</li>
+                        <li>What emotions am I avoiding when I pick up my phone to scroll?</li>
+                        <li>How much Scripture do I consume compared to social media content in a typical day?</li>
+                        <li>What would I do with 1-2 hours of reclaimed time each day?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Challenge 4: Pornography -->
+            <div class="challenge-card" data-audiences="all,leaders,youth">
+                <div class="challenge-header">
+                    <div class="challenge-title">The Fight for Purity: Understanding Pornography's Impact</div>
+                    <span class="challenge-type type-porn">Pornography</span>
+                </div>
+                <div class="challenge-description">
+                    Pornography creates powerful neural pathways that distort God's design for intimacy. Understanding the brain science helps us realize this isn't just a "willpower problem"—it requires intentional brain renewal.
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">🧪 The Brain Science</div>
+                    <div class="section-content">
+                        <div class="brain-fact">
+                            <strong>Supernormal Stimulus:</strong> Pornography provides a level of sexual stimulation that doesn't exist in reality. Your brain releases massive dopamine surges, creating pathways that make real intimacy feel less exciting in comparison.
+                        </div>
+                        <div class="brain-fact">
+                            <strong>The Coolidge Effect:</strong> The brain is wired to respond to novelty in mating. Pornography exploits this by offering unlimited "new partners" with each click, creating an insatiable craving for variety that destroys the ability to bond with one person.
+                        </div>
+                        <div class="brain-fact">
+                            <strong>Neuroplasticity and Recovery:</strong> The good news: your brain CAN heal. Through consistent abstinence and replacement behaviors, old pathways shrink (synaptic pruning) and new, healthy pathways form. This typically takes 90-180 days of complete abstinence to see significant change.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">📖 Biblical Foundation</div>
+                    <div class="section-content">
+                        <div class="scripture-verse">
+                            "Flee from sexual immorality. Every other sin a person commits is outside the body, but the sexually immoral person sins against his own body." - 1 Corinthians 6:18
+                        </div>
+                        <div class="scripture-verse">
+                            "I have been crucified with Christ. It is no longer I who live, but Christ who lives in me." - Galatians 2:20
+                        </div>
+                        <div class="scripture-verse">
+                            "Do not be conformed to this world, but be transformed by the renewal of your mind." - Romans 12:2
+                        </div>
+                        <p>God's design for sexuality is exclusive, covenant intimacy between one man and one woman in marriage. Pornography is a counterfeit that destroys what it imitates. Victory comes not from "trying harder" but from identity transformation—becoming who Christ says you are.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">✅ Practical Action Steps</div>
+                    <div class="section-content">
+                        <ul class="action-steps">
+                            <li><strong>Break Isolation:</strong> Confess your struggle to a trusted mentor or join a Proven Men group at church. Shame thrives in secrecy; healing happens in community.</li>
+                            <li><strong>Install Accountability Software:</strong> Use Covenant Eyes, Ever Accountable, or similar tools that report browsing activity to an accountability partner.</li>
+                            <li><strong>Identify Your Triggers:</strong> Most use happens during specific HALT states: Hungry, Angry, Lonely, Tired. Journal when temptation strikes to identify your patterns.</li>
+                            <li><strong>Create New Pathways:</strong> When tempted, immediately do 25 push-ups, pray the Lord's Prayer aloud, call your accountability partner, or go for a walk. You're building new neural highways.</li>
+                            <li><strong>Commit to 90 Days:</strong> Join The Freedom Fight 30-Day Challenge, then continue for 90 total days. Brain research shows significant healing happens in this timeframe.</li>
+                            <li><strong>Replace the Lie:</strong> Pornography says "this will satisfy you." Scripture says "only Christ satisfies." Memorize Psalm 16:11: "In your presence there is fullness of joy."</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reflection-questions">
+                    <h4>For Group Discussion:</h4>
+                    <ul>
+                        <li>What emotions or circumstances typically precede my temptation? (HALT: Hungry, Angry, Lonely, Tired)</li>
+                        <li>Who knows about my struggle? If no one, what fear is keeping me isolated?</li>
+                        <li>How has pornography affected my view of real intimacy or relationships?</li>
+                        <li>What would freedom look like for me? What would I do with reclaimed mental and emotional energy?</li>
+                        <li>For married men: How can I honor my wife by pursuing purity?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Challenge 5: Building Boundaries (Parents) -->
+            <div class="challenge-card" data-audiences="parents,leaders">
+                <div class="challenge-header">
+                    <div class="challenge-title">Parenting in Digital Babylon: Establishing Healthy Boundaries</div>
+                    <span class="challenge-type type-general">For Parents</span>
+                </div>
+                <div class="challenge-description">
+                    As parents, we must lead by example and create a home environment that protects our children's developing brains while teaching them self-regulation skills.
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">🧪 The Brain Science</div>
+                    <div class="section-content">
+                        <div class="brain-fact">
+                            <strong>Prefrontal Cortex Development:</strong> Your child's prefrontal cortex (impulse control, decision-making) won't fully mature until age 25. They literally lack the brain hardware to consistently self-regulate media use.
+                        </div>
+                        <div class="brain-fact">
+                            <strong>Mirror Neurons:</strong> Children's brains are wired to imitate. If they see you constantly on your phone, their mirror neurons activate, teaching them that constant connectivity is normal—regardless of your verbal rules.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">📖 Biblical Foundation</div>
+                    <div class="section-content">
+                        <div class="scripture-verse">
+                            "Train up a child in the way he should go; even when he is old he will not depart from it." - Proverbs 22:6
+                        </div>
+                        <div class="scripture-verse">
+                            "Be imitators of me, as I am of Christ." - 1 Corinthians 11:1
+                        </div>
+                        <p>Parenting is discipleship. Your children are watching how you handle media, relationships, and stillness before God. Your example speaks louder than your rules.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">✅ Practical Action Steps</div>
+                    <div class="section-content">
+                        <ul class="action-steps">
+                            <li><strong>Create a Family Media Plan:</strong> Use the AAP Family Media Plan tool to establish rules together. Children follow plans they help create.</li>
+                            <li><strong>Establish Media-Free Zones:</strong> No devices in bedrooms, bathrooms, or at meals. Period. This is non-negotiable for brain health and family connection.</li>
+                            <li><strong>Device Curfew:</strong> All screens off 1 hour before bedtime. Charge all devices overnight in a common area outside bedrooms.</li>
+                            <li><strong>Model Healthy Use:</strong> Put YOUR phone away during dinner, conversations, and bedtime routines. Children mirror what they see.</li>
+                            <li><strong>Use Motivational Interviewing:</strong> Instead of lecturing, ask: "What do you enjoy about that game?" "How do you feel after scrolling for an hour?" Help them self-discover the impact.</li>
+                            <li><strong>Schedule Alternatives:</strong> Proactively plan non-digital activities: board games, nature walks, cooking together, sports. Make real life more compelling than screen life.</li>
+                            <li><strong>Consider a Digital Fast:</strong> For significant issues, implement a 2-4 week break from recreational screens to reset brain patterns.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reflection-questions">
+                    <h4>For Group Discussion:</h4>
+                    <ul>
+                        <li>Am I modeling the media habits I want my children to have?</li>
+                        <li>Do my children see me prioritize prayer and Scripture over social media?</li>
+                        <li>What would happen if we implemented a device-free dinner for 30 days?</li>
+                        <li>Have I had an honest conversation with my child about what they encounter online?</li>
+                        <li>Is my approach punishment-focused or discipleship-focused?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Challenge 6: Leading the Flock (Church Leaders) -->
+            <div class="challenge-card" data-audiences="leaders">
+                <div class="challenge-header">
+                    <div class="challenge-title">Leading with Transparency: Church Leadership & PIMU</div>
+                    <span class="challenge-type type-general">For Leaders</span>
+                </div>
+                <div class="challenge-description">
+                    As church leaders, we must break the "theology of shame" by leading with honesty about our own struggles and creating safe spaces for healing.
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">📊 The Reality We Face</div>
+                    <div class="section-content">
+                        <div class="brain-fact">
+                            <strong>The Statistics:</strong> 54-58% of practicing Christians admit to viewing pornography. 67% of pastors have struggled with it. Yet 82-84% of those struggling have no one helping them. The silence is killing our people.
+                        </div>
+                        <div class="brain-fact">
+                            <strong>100% Are Sexually Broken:</strong> Every person in your congregation has been affected by our sexualized culture to some degree. This isn't a "them" problem—it's an "us" problem.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">📖 Biblical Foundation</div>
+                    <div class="section-content">
+                        <div class="scripture-verse">
+                            "Therefore, confess your sins to one another and pray for one another, that you may be healed." - James 5:16
+                        </div>
+                        <div class="scripture-verse">
+                            "Bear one another's burdens, and so fulfill the law of Christ." - Galatians 6:2
+                        </div>
+                        <p>When leaders share their own journeys of struggle and grace, it destroys Satan's weapon of shame. Your transparency gives your congregation permission to seek help.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">✅ Practical Action Steps</div>
+                    <div class="section-content">
+                        <ul class="action-steps">
+                            <li><strong>Lead with Vulnerability:</strong> Share (appropriately) your own journey with media boundaries or past struggles. Transparency from the pulpit creates safety in the pews.</li>
+                            <li><strong>Preach on PIMU:</strong> Dedicate sermon series to biblical sexuality, identity in Christ, and brain renewal. Don't avoid the topic out of discomfort.</li>
+                            <li><strong>Launch Proven Men Groups:</strong> Use the web-based leader training to equip facilitators within days. Start with one pilot group.</li>
+                            <li><strong>Promote The Freedom Fight:</strong> Make the 30-Day Challenge available to your entire congregation. Provide free access to students.</li>
+                            <li><strong>Train Counselors:</strong> Ensure pastoral staff and counselors understand CBT-IA, DBT principles, and the neuroscience of addiction.</li>
+                            <li><strong>Create Parent Resources:</strong> Host seminars on managing children's media use. Provide Family Media Plan worksheets.</li>
+                            <li><strong>Normalize Accountability:</strong> Make accountability groups a regular part of church culture, not a "special program for broken people."</li>
+                            <li><strong>Address Comorbidities:</strong> Train leaders to recognize depression, ADHD, anxiety, and ASD—conditions that increase PIMU vulnerability.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="reflection-questions">
+                    <h4>For Leadership Team Discussion:</h4>
+                    <ul>
+                        <li>How often do we address sexual integrity and media use from the pulpit?</li>
+                        <li>Do our people know they can safely seek help without judgment?</li>
+                        <li>What percentage of our congregation is in accountability relationships?</li>
+                        <li>Are we equipped to address the 54-58% who are statistically struggling right now?</li>
+                        <li>What message does our silence on this issue send to those who are suffering?</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Challenge 7: Identity in Christ -->
+            <div class="challenge-card" data-audiences="all,youth,leaders">
+                <div class="challenge-header">
+                    <div class="challenge-title">Beyond Behavior Modification: Finding Your Identity</div>
+                    <span class="challenge-type type-general">Foundation</span>
+                </div>
+                <div class="challenge-description">
+                    Lasting freedom doesn't come from "trying harder" to avoid sin. It comes from believing what God says about who you are.
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">🧠 The Transformation Principle</div>
+                    <div class="section-content">
+                        <p><strong>Behavior flows from belief.</strong> When you deeply believe you are:</p>
+                        <ul style="list-style-type: disc; margin-left: 20px; margin-top: 10px;">
+                            <li>Beloved by God (1 John 3:1)</li>
+                            <li>A new creation (2 Corinthians 5:17)</li>
+                            <li>Free from condemnation (Romans 8:1)</li>
+                            <li>More than a conqueror (Romans 8:37)</li>
+                        </ul>
+                        <p style="margin-top: 10px;">...your behavior begins to align with your identity. This is neuroplasticity at work—new beliefs create new pathways.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">📖 Biblical Foundation</div>
+                    <div class="section-content">
+                        <div class="scripture-verse">
+                            "Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come." - 2 Corinthians 5:17
+                        </div>
+                        <div class="scripture-verse">
+                            "See what kind of love the Father has given to us, that we should be called children of God; and so we are." - 1 John 3:1
+                        </div>
+                        <div class="scripture-verse">
+                            "There is therefore now no condemnation for those who are in Christ Jesus." - Romans 8:1
+                        </div>
+                        <p>You are not defined by your worst moment, your struggles, or your failures. You are defined by whose you are—a beloved child of God, purchased by Christ's blood, indwelt by the Holy Spirit.</p>
+                    </div>
+                </div>
+
+                <div class="challenge-section">
+                    <div class="section-title">✅ The 21-Day Identity Challenge</div>
+                    <div class="section-content">
+                        <p><strong>For 21 days, practice these identity-building habits:</strong></p>
+                        <ul class="action-steps">
+                            <li><strong>Morning Declaration:</strong> Before checking your phone, read 3 identity verses aloud (see list below).</li>
+                            <li><strong>Replace the Lie:</strong> Every time you face temptation, say aloud: "I am not that anymore. I am a child of God."</li>
+                            <li><strong>Evening Review:</strong> Journal one way you lived out your new identity today.</li>
+                            <li><strong>Community Reminder:</strong> Text an accountability partner daily with one identity truth you're believing.</li>
+                            <li><strong>Visual Cues:</strong> Write identity verses on index cards and place them where you typically face temptation (bathroom mirror, computer, etc.).</li>
+                        </ul>
+                        
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                            <h4 style="margin-bottom: 10px;">Your Identity Verses:</h4>
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="padding: 5px 0;">✝️ I am chosen (Ephesians 1:4)</li>
+                                <li style="padding: 5px 0;">✝️ I am forgiven (Colossians 1:14)</li>
+                                <li style="padding: 5px 0;">✝️ I am a new creation (2 Corinthians 5:17)</li>
+                                <li style="padding: 5px 0;">✝️ I am free (Galatians 5:1)</li>
+                                <li style="padding: 5px 0;">✝️ I am righteous (2 Corinthians 5:21)</li>
+                                <li style="padding: 5px 0;">✝️ I am complete in Christ (Colossians 2:10)</li>
+                                <li style="padding: 5px 0;">✝️ I am more than a conqueror (Romans 8:37)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reflection-questions">
+                    <h4>For Group Discussion:</h4>
+                    <ul>
+                        <li>What has been my primary identity? (My job? My performance? My struggle?)</li>
+                        <li>How would my daily choices change if I fully believed I was a beloved child of God?</li>
+                        <li>What lies am I believing about myself that contradict Scripture?</li>
+                        <li>Who speaks truth into my life when I forget my identity?</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Audience filter functionality
+        const audienceButtons = document.querySelectorAll('.audience-btn');
+        const challengeCards = document.querySelectorAll('.challenge-card');
+        const filterInfo = document.getElementById('filterInfo');
+
+        audienceButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                audienceButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const selectedAudience = button.dataset.audience;
+                
+                // Filter challenges
+                challengeCards.forEach(card => {
+                    const audiences = card.dataset.audiences.split(',');
+                    if (selectedAudience === 'all' || audiences.includes(selectedAudience)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Update filter info
+                const filterMessages = {
+                    'all': 'Showing all challenges',
+                    'parents': 'Showing challenges for Parents',
+                    'youth': 'Showing challenges for Youth (Ages 12-18)',
+                    'leaders': 'Showing challenges for Church Leaders'
+                };
+                filterInfo.textContent = filterMessages[selectedAudience];
+            });
+        });
+    </script>
+</body>
+</html>
